@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Package, BarChart3, Users, TrendingUp, ArrowRight, MapPin, Shield, Zap } from 'lucide-react'
+import { Package, BarChart3, Users, TrendingUp, ArrowRight, Shield, Zap, CheckCircle } from 'lucide-react'
 
 export default function Home() {
   const router = useRouter()
@@ -32,7 +32,7 @@ export default function Home() {
           </div>
           <div>
             <p className="font-bold text-white text-base leading-tight" style={{ fontFamily: 'Syne' }}>StockPilot</p>
-            <p className="text-xs text-white/40">Nkumbebe Ventures</p>
+            <p className="text-xs text-white/40">by Nkansah Tech</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -40,10 +40,10 @@ export default function Home() {
             className="px-4 py-2 text-sm font-medium text-white/70 hover:text-white transition-colors">
             Sign In
           </Link>
-          <Link href="/login"
+          <Link href="/signup"
             className="px-4 py-2 text-sm font-semibold rounded-lg transition-colors"
             style={{ background: 'rgba(16,185,129,0.2)', border: '1px solid rgba(16,185,129,0.4)', color: '#10b981' }}>
-            Get Started
+            Get Started Free
           </Link>
         </div>
       </nav>
@@ -51,31 +51,41 @@ export default function Home() {
       {/* Hero */}
       <section className="max-w-5xl mx-auto px-6 pt-20 pb-16 text-center">
 
-        {/* Location badge */}
+        {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8"
           style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)' }}>
-          <MapPin className="w-4 h-4 text-emerald-400" />
-          <span className="text-sm text-emerald-400 font-medium">Winneba Junction, Ghana</span>
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-sm text-emerald-400 font-medium">Built in Ghana, Built for Ghana</span>
         </div>
 
         <h1 className="text-5xl sm:text-6xl font-bold text-white mb-6 leading-tight" style={{ fontFamily: 'Syne' }}>
-          Nkumbebe Ventures
-          <span className="block text-emerald-400 mt-2">Stock Management</span>
+          Manage Your Stock.
+          <span className="block text-emerald-400 mt-2">Grow Your Business.</span>
         </h1>
 
         <p className="text-lg text-white/60 max-w-2xl mx-auto mb-10">
-          A dedicated inventory and sales management system built for Nkumbebe Ventures.
+          StockPilot is an inventory and sales management system built for Ghanaian businesses.
           Track stock, record sales, manage workers and monitor your business — all in one place.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/login"
+          <Link href="/signup"
             className="flex items-center justify-center gap-2 px-8 py-3 rounded-xl font-semibold text-white transition-all"
             style={{ background: 'linear-gradient(135deg, #10b981, #059669)' }}>
-            Access Your Dashboard
+            Start for Free
             <ArrowRight className="w-5 h-5" />
           </Link>
+          <Link href="/login"
+            className="flex items-center justify-center gap-2 px-8 py-3 rounded-xl font-semibold transition-all"
+            style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.8)' }}>
+            Sign In
+          </Link>
         </div>
+
+        {/* Social proof */}
+        <p className="text-white/30 text-sm mt-6">
+          No credit card required · Set up in minutes · Ghana Cedis (₵) supported
+        </p>
       </section>
 
       {/* Stats bar */}
@@ -101,7 +111,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: 'Syne' }}>
             Everything You Need
           </h2>
-          <p className="text-white/50">Built specifically for your business operations</p>
+          <p className="text-white/50">One system to run your entire business operation</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -143,7 +153,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trust section */}
+      {/* Pricing / CTA section */}
       <section className="max-w-4xl mx-auto px-6 mb-20">
         <div className="p-8 rounded-2xl text-center"
           style={{ background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)' }}>
@@ -156,19 +166,35 @@ export default function Home() {
             ))}
           </div>
           <h3 className="text-2xl font-bold text-white mb-3" style={{ fontFamily: 'Syne' }}>
-            Built for Nkumbebe Ventures
+            Ready to Take Control of Your Stock?
           </h3>
           <p className="text-white/60 max-w-xl mx-auto mb-6">
-            Your stock data is secure, your sales are tracked, and your business insights are always just one click away.
+            Join businesses across Ghana using StockPilot to track inventory, record sales and grow with confidence.
           </p>
-          <Link href="/login"
+
+          {/* Checklist */}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+            {[
+              'Free to get started',
+              'No monthly fees',
+              'Ghana Cedis supported',
+            ].map(item => (
+              <div key={item} className="flex items-center gap-2 justify-center">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <span className="text-sm text-white/70">{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <Link href="/signup"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-xl font-semibold text-white transition-all"
             style={{ background: 'linear-gradient(135deg, #10b981, #059669)' }}>
-            Sign In to Your System
+            Create Your Free Account
             <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>
+
       {/* Footer */}
       <footer className="px-6 py-8 text-center"
         style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
@@ -179,8 +205,11 @@ export default function Home() {
           </div>
           <span className="text-white/60 text-sm font-medium">StockPilot</span>
         </div>
-        <p className="text-white/30 text-xs">
-          Nkumbebe Ventures · Winneba Junction · {new Date().getFullYear()}
+        <p className="text-white/30 text-xs mb-1">
+          Built in Ghana, Built for Ghana
+        </p>
+        <p className="text-white/20 text-xs">
+          © {new Date().getFullYear()} Nkansah Tech · All rights reserved
         </p>
       </footer>
     </div>
